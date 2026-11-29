@@ -1,0 +1,43 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Временные файлы Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Локальная база данных
+*.db
+*.sqlite
+*.sqlite3
+
+# настройки
+
+# Секретные переменные и настройки
+.env
+.env.*
+!.env.example
+
+# тесты
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+#редакторы
+
+.idea/
+.vscode/
+
+#ОС
+
+.DS_Store
+Thumbs.db
+
+# логи
+
+*.log
