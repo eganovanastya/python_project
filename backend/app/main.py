@@ -3,9 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .database import Base, engine
 from . import models
-
-from .rooms import router as rooms_router
-from .websocket_manager import router as websocket_router
+from .api.rooms import router as rooms_router
+from .websocket.connections import router as websocket_router
 
 
 # Создание таблиц базы данных
