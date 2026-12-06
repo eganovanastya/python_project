@@ -168,6 +168,12 @@ async def websocket_endpoint(websocket: WebSocket, room_code: str, username: str
     # 5. Устанавливаем WebSocket-соединение
     await manager.connect(websocket, room_code)
 
+    if player_id is not None:
+        await websocket.send_json({
+            "event": "PLAYER_ID",
+            "player_id": player_id
+        })
+
     try:
         # 6. Обновляем список игроков
         await manager.broadcast_players(room_code)

@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
+from ..time_utils import utc_now
 from ..models import RoomDB, PlayerDB, QuestionDB, AnswerOptionDB, AnswerDB
 
 
@@ -33,7 +34,7 @@ def submit_answer(
         raise ValueError("QUESTION_END_TIME_NOT_SET")
 
     # 5. Проверяем, что время на ответ не закончилось
-    now = datetime.now(timezone.utc)
+    now = utc_now()
     if now >= room.question_ends_at:
         raise ValueError("QUESTION_TIME_EXPIRED")
 
